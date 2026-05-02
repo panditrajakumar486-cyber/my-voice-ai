@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>My Voice AI</title>
+  <img src="myphoto.jpg" style="width:150px; border-radius:50%; box-shadow:0 0 10px orange;">
+
+  <style>
+    body {
+      margin: 0;
+      font-family: Arial;
+      background: linear-gradient(135deg, #1e1e2f, #121212);
+      color: white;
+      text-align: center;
+    }
+
+    h1 {
+      margin-top: 40px;
+      font-size: 28px;
+    }
+
+    .box {
+      margin-top: 30px;
+    }
+
+    textarea {
+      width: 80%;
+      height: 120px;
+      border-radius: 15px;
+      padding: 15px;
+      font-size: 16px;
+      border: none;
+      outline: none;
+      background: #2c2c3c;
+      color: white;
+      box-shadow: 0 0 10px rgba(0,0,0,0.5);
+    }
+
+    button {
+      margin-top: 20px;
+      padding: 12px 25px;
+      font-size: 16px;
+      border: none;
+      border-radius: 20px;
+      background: linear-gradient(45deg, orange, red);
+      color: white;
+      cursor: pointer;
+      transition: 0.3s;
+    }
+
+    button:hover {
+      transform: scale(1.1);
+      box-shadow: 0 0 10px orange;
+    }
+
+    footer {
+      position: fixed;
+      bottom: 10px;
+      width: 100%;
+      font-size: 12px;
+      color: gray;
+    }
+  </style>
+
+</head>
+
+<body>
+
+<h1>🎤 My Voice AI</h1>
+
+<div class="box">
+  <textarea id="text" placeholder="Type something..."></textarea><br>
+  <button onclick="speak()">Generate Voice</button>
+</div>
+
+<footer>Made by Raja 🚀</footer>
+
+<script>
+function speak() {
+  let text = document.getElementById("text").value;
+
+  if (!text) {
+    alert("Kuch likh bhai 😄");
+    return;
+  }
+
+  let speech = new SpeechSynthesisUtterance(text);
+  speech.lang = "en-US";
+  speech.rate = 1;
+
+  speechSynthesis.cancel();
+  speechSynthesis.speak(speech);
+}
+</script>
+
+</body>
+</html>
